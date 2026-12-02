@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ALIEN NETWORK</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>ALIEN<i style="background: var(--me); color: var(--bg)">HUB</i></h1>
+      <p>
+        In this network, you can add users, create friendships, and get
+        suggestions for new friends based on existing connections. Use the
+        controls on the left to manage the network and visualize the
+        relationships in the graph on the right.
+      </p>
+    </header>
+
+    <main>
+      <aside class="card stack">
+        <div>
+          <label for="who">Suggest friends for</label>
+          <select id="who"></select>
+        </div>
+        <div class="legend">
+          <span><i style="background: var(--me)"></i>Selected user</span>
+          <span><i style="background: var(--friend)"></i>Friends</span>
+          <span><i style="background: var(--sugg)"></i>Friend Suggestions</span>
+        </div>
+        <div>
+          <h2 id="sugg-title">Suggestions</h2>
+          <ul id="suggestions"></ul>
+        </div>
+        <div>
+          <h2>Add a friendship</h2>
+          <div class="row">
+            <select id="a" aria-label="First user"></select>
+            <select id="b" aria-label="Second user"></select>
+            <button id="link">Connect</button>
+          </div>
+        </div>
+        <div>
+          <h2>Add a user</h2>
+          <div class="row">
+            <input
+              id="newName"
+              placeholder="Name"
+              maxlength="14"
+              aria-label="New user name"
+            />
+            <button id="addUser">Add user</button>
+          </div>
+          <p id="status" aria-live="polite"></p>
+        </div>
+      </aside>
+
+      <section class="card" aria-label="Friendship graph">
+        <svg
+          id="graph"
+          viewBox="0 0 640 640"
+          role="img"
+          aria-label="Network of users and friendships"
+        ></svg>
+      </section>
+    </main>
+
+    <div class="wrap">
+      <details class="card">
+        <summary>Summary</summary>
+        <pre id="trace"></pre>
+      </details>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
